@@ -1,0 +1,62 @@
+# Guía de Contribución - Gimnasio de Alejandría
+
+¡Gracias por colaborar en este proyecto! Para mantener nuestro código ordenado y evitar errores en la rama principal (`main`), sigue estas reglas al trabajar:
+
+## 1. Configuración inicial (solo la primera vez)
+Clona el repositorio en tu computadora y entra a la carpeta:
+```bash
+git clone https://github.com
+cd gimnasio-de-alejandria
+```
+
+## 2. Flujo de trabajo diario
+**Nunca trabajes directamente sobre la rama `main`.** Siempre crea una rama nueva para cada tarea o cambio:
+
+1. **Actualiza tu rama principal:**
+   ```bash
+   git switch main
+   git pull origin main
+   ```
+
+2. **Crea tu propia rama** usando un prefijo según el tipo de trabajo que vas a hacer *(usa solo minúsculas, guiones medios `-`, sin espacios, sin acentos y sin `ñ`)*:
+   ```bash
+   git switch -c tipo/nombre-de-tu-tarea
+   ```
+   * **`feat/`** (*Feature* = Nueva característica): úsalo cuando agregues algo nuevo que antes no existía (ej. `feat/registro-usuarios`, `feat/menu-principal`).
+   * **`fix/`** (*Bug fix* = Corrección de error): úsalo cuando vayas a reparar algo que ya existía pero fallaba (ej. `fix/error-al-guardar`, `fix/boton-desalineado`).
+   * **`refactor/`** (*Refactorización*): úsalo cuando reorganices o limpies código sin agregar funciones ni corregir errores (ej. `refactor/limpiar-funciones`).
+   * **`docs/`** (*Documentation*): úsalo si solo modificas documentación o guías como este archivo (ej. `docs/actualizar-readme`).
+   * **`test/`** (*Pruebas*): úsalo cuando agregues o corrijas pruebas del sistema (ej. `test/pruebas-login`).
+
+3. **Guarda tus cambios localmente** usando el prefijo adecuado en tu mensaje:
+   ```bash
+   git add .
+   git commit -m "tipo: descripción clara de lo que hiciste"
+   ```
+   * **`feat`:** Nueva funcionalidad.
+   * **`fix`:** Corrección de un error.
+   * **`refactor`:** Cambio de código que no añade funciones ni corrige errores.
+   * **`docs`:** Cambios únicamente en documentación.
+   * **`test`:** Adición o corrección de pruebas.
+
+   *Ejemplo:* `git commit -m "fix: evitar cobro duplicado al reintentar transacción"`
+
+4. **Sube tu rama a GitHub:**
+   ```bash
+   git push -u origin tipo/nombre-de-tu-tarea
+   ```
+   * **La primera vez** que subas una rama nueva es obligatorio usar el comando completo con `-u origin ...`.
+   * **De la segunda vez en adelante** dentro de esa misma rama (si haces otro commit para corregir algo), ya puedes escribir solo `git push`, porque el `-u` de la primera vez ya dejó conectada tu rama local con la de GitHub.
+
+## 3. Reglas al trabajar en un mismo archivo `.java`
+Como todo el equipo trabajará dentro del mismo archivo principal, sigue estas 3 reglas para no sobrescribir el código de los demás:
+
+* **Respeta tu bloque asignado:** Escribe únicamente dentro de la función o sección que te corresponde. No borres ni muevas bloques de otros compañeros.
+* **Sube avances cortos y funcionales:** No acumules días de trabajo sin subir. En cuanto tu función compile sin errores, abre tu Pull Request.
+* **Actualiza antes de subir (`git pull origin main`):** Si alguien más subió cambios mientras trabajabas, descarga lo nuevo en `main` e intégralo a tu rama antes de hacer `push`. Si aparece un conflicto en el editor, selecciona **Accept Both Changes** para conservar ambos bloques.
+
+## 4. Enviar cambios a revisión (Pull Request)
+1. Ve al repositorio en GitHub.
+2. Haz clic en el botón verde **Compare & pull request** que aparecerá arriba.
+3. Describe brevemente qué cambiaste y presiona **Create pull request** para solicitar revisión.
+4. Espera a que el líder del proyecto apruebe y fusione (*Merge*) tus cambios en `main`.
