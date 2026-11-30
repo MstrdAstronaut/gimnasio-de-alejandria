@@ -1,6 +1,6 @@
 # Guía de Contribución - Gimnasio de Alejandría
 
-¡Gracias por colaborar en este proyecto! Para mantener nuestro código ordenado y evitar errores en la rama principal (`main`), sigue estas reglas al trabajar:
+Hola, compañeros. Para mantener nuestro código ordenado y evitar errores en la rama principal (`main`), sigue estas reglas al trabajar:
 
 ## 1. Configuración inicial (solo la primera vez)
 Clona el repositorio en tu computadora y entra a la carpeta:
