@@ -38,8 +38,10 @@ cd gimnasio-de-alejandria
    * **`refactor`:** Cambio de código que no añade funciones ni corrige errores.
    * **`docs`:** Cambios únicamente en documentación.
    * **`test`:** Adición o corrección de pruebas.
+  
+   *Regla de redacción:* Escribe el mensaje en **imperativo presente de segunda persona (tú)**: *agrega*, *corrige*, *actualiza*, *elimina*. La regla práctica es que tu mensaje complete la frase: *"Si aplicas este commit, el cambio..."* (en inglés: *"If applied, this commit will..."*). 
 
-   *Ejemplo:* `git commit -m "fix: evitar cobro duplicado al reintentar transacción"`
+   *Ejemplo:* `git commit -m "fix: evita cobro duplicado al reintentar transacción"`
 
 4. **Sube tu rama a GitHub:**
    ```bash
