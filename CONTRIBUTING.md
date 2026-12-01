@@ -5,7 +5,7 @@ Hola, compañeros. Para mantener nuestro código ordenado y evitar errores en la
 ## 1. Configuración inicial (solo la primera vez)
 Clona el repositorio en tu computadora y entra a la carpeta:
 ```bash
-git clone https://github.com/MstrdAstronaut/gimnasio-de-alejandria.git
+git clone https://github.com
 cd gimnasio-de-alejandria
 ```
 
@@ -38,8 +38,8 @@ cd gimnasio-de-alejandria
    * **`refactor`:** Cambio de código que no añade funciones ni corrige errores.
    * **`docs`:** Cambios únicamente en documentación.
    * **`test`:** Adición o corrección de pruebas.
-  
-   *Regla de redacción:* Escribe el mensaje en **imperativo presente de segunda persona (tú)**: *agrega*, *corrige*, *actualiza*, *elimina*. La regla práctica es que tu mensaje complete la frase: *"Si aplicas este commit, el cambio..."* (en inglés: *"If applied, this commit will..."*). 
+
+   *Regla de redacción:* Escribe el mensaje en **imperativo presente de segunda persona (tú)**: *agrega*, *corrige*, *actualiza*, *elimina*. La regla práctica es que tu mensaje complete la frase: *"Si aplicas este commit, el cambio..."* (en inglés: *"If applied, this commit will..."*).
 
    *Ejemplo:* `git commit -m "fix: evita cobro duplicado al reintentar transacción"`
 
@@ -62,3 +62,7 @@ Como todo el equipo trabajará dentro del mismo archivo principal, sigue estas 3
 2. Haz clic en el botón verde **Compare & pull request** que aparecerá arriba.
 3. Describe brevemente qué cambiaste y presiona **Create pull request** para solicitar revisión.
 4. Espera a que el líder del proyecto apruebe y fusione (*Merge*) tus cambios en `main`.
+5. **Limpia y sincroniza tu repositorio local** una vez aprobado el Pull Request (presiona **Delete branch** en GitHub y luego ejecuta en tu terminal):
+   ```bash
+   git switch main && git pull origin main && git branch -d tipo/nombre-de-tu-tarea
+   ```
