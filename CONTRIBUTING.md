@@ -5,7 +5,7 @@ Hola, compañeros. Para mantener nuestro código ordenado y evitar errores en la
 ## 1. Configuración inicial (solo la primera vez)
 Clona el repositorio en tu computadora y entra a la carpeta:
 ```bash
-git clone https://github.com
+git clone https://github.com/MstrdAstronaut/gimnasio-de-alejandria.git
 cd gimnasio-de-alejandria
 ```
 
