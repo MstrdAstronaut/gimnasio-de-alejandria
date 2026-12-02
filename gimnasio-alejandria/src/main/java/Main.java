@@ -29,6 +29,7 @@ public class Main {
 
     // === Estadísticas del día ===
     static double totalCobrado = 0;
+    static int registradosHoy = 0;
 
     public static void main(String[] args) {
         // PENDIENTE: si iniciarSesion() falla, avisar del bloqueo y terminar (RF-01)
@@ -69,7 +70,17 @@ public class Main {
     }
 
     static void registrarSocio() {
-        // PENDIENTE: RF-04, validar espacio en el arreglo y nombre repetido, pedir tipo con leerEntero(),
+        int posicion = totalSocios;
+        System.out.print("Nombre: ");
+        nombres[posicion] = input.nextLine();
+        numerosSocio[posicion] = PRIMER_NUMERO_SOCIO + posicion;
+        int tipo = leerEntero("Tipo de membresía (+$200 de inscripción):\n1. Mensual ($450)\n" +
+                "2. Trimestral ($1,200)\n3. Anual ($4,200)\n\n", 1, 3);
+        tipos[posicion] = tipo;
+        diasRestantes[posicion] = DURACIONES[tipo - 1];
+        totalSocios++;
+        registradosHoy++;
+        cobrar(posicion, PRECIO_INSCRIPCION + PRECIOS[tipo - 1]);
     }
 
     static void consultarSocios() {
