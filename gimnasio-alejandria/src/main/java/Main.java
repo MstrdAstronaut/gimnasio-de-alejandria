@@ -7,6 +7,7 @@ public class Main {
 
     // === Constantes ===
     static final int MAX_SOCIOS = 100;
+    static final int PRIMER_NUMERO_SOCIO = 100000;
     static final int MAX_INTENTOS = 3;
     static final double PRECIO_INSCRIPCION = 200;
     static final String[] NOMBRES_MEMBRESIA = {"Mensual", "Trimestral", "Anual"};
@@ -21,6 +22,7 @@ public class Main {
     static int[] numerosSocio = new int[MAX_SOCIOS];
     static int[] tipos = new int[MAX_SOCIOS];
     static int[] diasRestantes = new int[MAX_SOCIOS];
+    static int[] asistencias = new int[MAX_SOCIOS];
     static int totalSocios = 0;
 
     // === Clases grupales ===
@@ -31,7 +33,26 @@ public class Main {
     public static void main(String[] args) {
         // PENDIENTE: si iniciarSesion() falla, avisar del bloqueo y terminar (RF-01)
 
-        // PENDIENTE: cargar los socios precargados (RF-03), con uno vigente, uno por vencer y uno vencido
+        nombres[0] = "Juan Rulfo";
+        tipos[0] = 3;
+        asistencias[0] = 25;
+        diasRestantes[0] = 200;
+
+        nombres[1] = "Guadalupe Nettel";
+        tipos[1] = 1;
+        asistencias[1] = 8;
+        diasRestantes[1] = 4;
+
+        nombres[2] = "Amparo Dávila";
+        tipos[2] = 2;
+        asistencias[2] = 12;
+        diasRestantes[2] = 0;
+
+        totalSocios = 3;
+
+        for (int i = 0; i < totalSocios; i++) {
+            numerosSocio[i] = PRIMER_NUMERO_SOCIO + i; // su número de socio es PRIMER_NUMERO_SOCIO + su posición
+        }
 
         // PENDIENTE: repetir mostrarMenu(), leer la opción con leerEntero() y llamar al método con un switch (RF-02)
 
