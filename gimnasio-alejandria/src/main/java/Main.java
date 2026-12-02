@@ -2,26 +2,42 @@ import java.util.Scanner;
 
 public class Main {
 
+    // === Entrada de datos ===
     static Scanner sc = new Scanner(System.in);
 
-    // === Arreglos sobre la parte de Socios ===
+    // === Constantes ===
+    static final int MAX_SOCIOS = 100;
+    static final int MAX_INTENTOS = 3;
+    static final double PRECIO_INSCRIPCION = 200;
+    static final String[] NOMBRES_MEMBRESIA = {"Mensual", "Trimestral", "Anual"};
+    static final double[] PRECIOS = {450, 1200, 4200};
+    static final int[] DURACIONES = {30, 90, 365};
+    static final int DIAS_POR_VENCER = 5;
+    static final String[] NOMBRES_CLASES = {"Yoga", "Spinning", "Funcional"};
+    static final int[] CUPOS_CLASES = {4, 6, 5};
 
-    // === Arreglos sobre las Clases grupales ===
+    // === Socios ===
+    static String[] nombres = new String[MAX_SOCIOS];
+    static int[] tipos = new int[MAX_SOCIOS];
+    static int[] diasRestantes = new int[MAX_SOCIOS];
+    static int totalSocios = 0;
+
+    // === Clases grupales ===
 
     // === Estadísticas del día ===
 
     public static void main(String[] args) {
-        // PENDIENTE: si el inicio de sesión falla, avisar del bloqueo y terminar (RF-01)
+        // PENDIENTE: si iniciarSesion() falla, avisar del bloqueo y terminar (RF-01)
 
-        // PENDIENTE: cargar los socios y las clases iniciales (RF-03)
+        // PENDIENTE: cargar los socios precargados (RF-03), con uno vigente, uno por vencer y uno vencido
 
-        // PENDIENTE: repetir mostrarMenu(), leer la opción y llamar al método con un switch (RF-02)
+        // PENDIENTE: repetir mostrarMenu(), leer la opción con leerEntero() y llamar al método con un switch (RF-02)
 
         // PENDIENTE: al salir, pedir confirmación y llamar a mostrarEstadisticas() (RF-11)
     }
 
     static boolean iniciarSesion() {
-        // PENDIENTE: RF-01, usuario predefinido y 3 intentos
+        // PENDIENTE: RF-01, MAX_INTENTOS intentos (agregar USUARIO y CONTRASENA a las constantes)
         return false;
     }
 
@@ -30,7 +46,8 @@ public class Main {
     }
 
     static void registrarSocio() {
-        // PENDIENTE: RF-04, validar cupo del arreglo y nombre repetido, guardar y cobrar
+        // PENDIENTE: RF-04, validar espacio en el arreglo y nombre repetido, pedir tipo con leerEntero(),
+        // guardar con los días de DURACIONES, cobrar inscripción + membresía (agregar registradosHoy)
     }
 
     static void consultarSocios() {
@@ -42,31 +59,40 @@ public class Main {
     }
 
     static void renovarMembresia() {
-        // PENDIENTE: RF-07, cobrar solo la membresía y actualizar los días
+        // PENDIENTE: RF-07, mismo tipo, sumar los días, cobrar solo la membresía
+        // (agregar DESCUENTO_RENOVACION_ANUAL, 10% menos si es anual, y renovacionesHoy)
     }
 
     static void registrarEntrada() {
-        // PENDIENTE: RF-08, rechazar si está vencida y contar la asistencia
+        // PENDIENTE: RF-08, rechazar si está vencida (0 días o menos) y contar la asistencia
+        // (agregar asistencias y asistenciasHoy)
     }
 
     static void inscribirClase() {
-        // PENDIENTE: RF-09, validar vigencia, cupo e inscripción repetida
+        // PENDIENTE: RF-09, validar membresía vigente, que no tenga ya una clase y que haya cupo
+        // (agregar ocupados y claseDeSocio)
     }
 
     static int pedirSocio() {
-        // PENDIENTE: pedir el número de socio y devolver su posición, o -1 si no existe
+        // PENDIENTE: pedir el número de socio con leerEntero() y devolver su posición, o -1 si no existe
         return -1;
     }
 
     static void mostrarSocio(int posicion) {
-        // PENDIENTE: mostrar nombre, tipo, número, días restantes y estado
+        // PENDIENTE: mostrar nombre, tipo, número (6 dígitos), días restantes y estado
     }
 
-    static void cobrar(String concepto, double monto) {
-        // PENDIENTE: RF-10, sumar a totalCobrado y mostrar el comprobante
+    static void cobrar(int posicion, String concepto, double monto) {
+        // PENDIENTE: RF-10, mostrar el comprobante (sin método de pago ni cambio)
+        // (agregar totalCobrado)
     }
 
     static void mostrarEstadisticas() {
         // PENDIENTE: RF-11, mostrar registrados, renovaciones, asistencias y total cobrado
+    }
+
+    static int leerEntero(String mensaje, int min, int max) {
+        // PENDIENTE: repetir hasta que el valor esté entre min y max, explicando por qué no es válido
+        return 0;
     }
 }
