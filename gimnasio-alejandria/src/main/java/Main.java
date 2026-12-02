@@ -120,15 +120,13 @@ public class Main {
         System.out.println("Estado: " + obtenerEstado(diasRestantes[posicion]));
     }
 
-    static void cobrar(int posicion, String concepto, double monto) {
+    static void cobrar(int posicion, double monto) {
         totalCobrado += monto;
 
         System.out.println("===== COMPROBANTE =====");
-        System.out.println("Socio: " + numerosSocio[posicion]);
         System.out.println("Nombre: " + nombres[posicion]);
-        System.out.println("Concepto: " + concepto);
+        System.out.println("Socio: " + numerosSocio[posicion]);
         System.out.println("Monto: $" + monto);
-        System.out.println("Pagado");
         System.out.println("=======================");
     }
 
