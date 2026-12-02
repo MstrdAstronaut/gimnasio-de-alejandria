@@ -85,6 +85,7 @@ public class Main {
                 return true;
             } else {
                 intento++;
+
                 System.out.println("\nUsuario o contraseña incorrectos");
                 System.out.println("Intento restantes: " + (3 - intento));
             }
