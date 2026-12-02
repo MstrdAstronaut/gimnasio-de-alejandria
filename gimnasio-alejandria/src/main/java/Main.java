@@ -3,7 +3,7 @@ import java.util.Scanner;
 public class Main {
 
     // === Entrada de datos ===
-    static Scanner sc = new Scanner(System.in);
+    static Scanner input = new Scanner(System.in);
 
     // === Constantes ===
     static final int MAX_SOCIOS = 100;
@@ -47,7 +47,6 @@ public class Main {
 
     static void registrarSocio() {
         // PENDIENTE: RF-04, validar espacio en el arreglo y nombre repetido, pedir tipo con leerEntero(),
-        // guardar con los días de DURACIONES, cobrar inscripción + membresía (agregar registradosHoy)
     }
 
     static void consultarSocios() {
@@ -60,17 +59,14 @@ public class Main {
 
     static void renovarMembresia() {
         // PENDIENTE: RF-07, mismo tipo, sumar los días, cobrar solo la membresía
-        // (agregar DESCUENTO_RENOVACION_ANUAL, 10% menos si es anual, y renovacionesHoy)
     }
 
     static void registrarEntrada() {
         // PENDIENTE: RF-08, rechazar si está vencida (0 días o menos) y contar la asistencia
-        // (agregar asistencias y asistenciasHoy)
     }
 
     static void inscribirClase() {
         // PENDIENTE: RF-09, validar membresía vigente, que no tenga ya una clase y que haya cupo
-        // (agregar ocupados y claseDeSocio)
     }
 
     static int pedirSocio() {
@@ -84,7 +80,6 @@ public class Main {
 
     static void cobrar(int posicion, String concepto, double monto) {
         // PENDIENTE: RF-10, mostrar el comprobante (sin método de pago ni cambio)
-        // (agregar totalCobrado)
     }
 
     static void mostrarEstadisticas() {
