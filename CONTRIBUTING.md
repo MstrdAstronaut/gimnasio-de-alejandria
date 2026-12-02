@@ -1,14 +1,15 @@
 # Guía de Contribución - Gimnasio de Alejandría
 
-Hola, compañeros. Para mantener nuestro código ordenado y evitar errores en la rama principal (`main`), sigue estas reglas al trabajar:
+Hola, compañeros. Para mantener nuestro código ordenado y evitar errores en la rama principal (`main`), sigan estas reglas al trabajar:
 
 ## 1. Configuración inicial (solo la primera vez)
 Clona el repositorio en tu computadora y entra a la carpeta:
 ```bash
-git clone https://github.com
+git clone https://github.com/MstrdAstronaut/gimnasio-de-alejandria
 cd gimnasio-de-alejandria
 ```
 
+*Nota:* el proyecto Java está en la carpeta `gimnasio-alejandria`, que es la que se abre en el IDE. Requiere **JDK 25**.
 ## 2. Flujo de trabajo diario
 **Nunca trabajes directamente sobre la rama `main`.** Siempre crea una rama nueva para cada tarea o cambio:
 
@@ -28,9 +29,10 @@ cd gimnasio-de-alejandria
    * **`docs/`** (*Documentation*): úsalo si solo modificas documentación o guías como este archivo (ej. `docs/actualizar-readme`).
    * **`test/`** (*Pruebas*): úsalo cuando agregues o corrijas pruebas del sistema (ej. `test/pruebas-login`).
 
-3. **Guarda tus cambios localmente** usando el prefijo adecuado en tu mensaje:
+3. **Guarda tus cambios localmente** usando el prefijo adecuado en tu mensaje. Revisa primero qué archivos cambiaron y agrega solo los tuyos (evita `git add .`, porque también agrega archivos de `.idea` que cambian en cada computadora):
    ```bash
-   git add .
+   git status
+   git add gimnasio-alejandria/src/main/java/Main.java
    git commit -m "tipo: descripción clara de lo que hiciste"
    ```
    * **`feat`:** Nueva funcionalidad.
@@ -51,11 +53,24 @@ cd gimnasio-de-alejandria
    * **De la segunda vez en adelante** dentro de esa misma rama (si haces otro commit para corregir algo), ya puedes escribir solo `git push`, porque el `-u` de la primera vez ya dejó conectada tu rama local con la de GitHub.
 
 ## 3. Reglas al trabajar en un mismo archivo `.java`
-Como todo el equipo trabajará dentro del mismo archivo principal, sigue estas 3 reglas para no sobrescribir el código de los demás:
+Como todo el equipo trabajará dentro del mismo archivo principal, sigue estas 4 reglas para no sobrescribir el código de los demás:
 
 * **Respeta tu bloque asignado:** Escribe únicamente dentro de la función o sección que te corresponde. No borres ni muevas bloques de otros compañeros.
+* **Agrega tus variables al final de su sección:** Escribe tus variables estáticas al final de la sección que corresponda (Socios, Clases grupales o Estadísticas del día), una por línea, sin reordenar las de otros.
 * **Sube avances cortos y funcionales:** No acumules días de trabajo sin subir. En cuanto tu función compile sin errores, abre tu Pull Request.
-* **Actualiza antes de subir (`git pull origin main`):** Si alguien más subió cambios mientras trabajabas, descarga lo nuevo en `main` e intégralo a tu rama antes de hacer `push`. Si aparece un conflicto en el editor, selecciona **Accept Both Changes** para conservar ambos bloques.
+* **Actualiza antes de subir:** Revisa si `main` tiene cambios nuevos:
+  ```bash
+  git fetch origin
+  git log --oneline HEAD..origin/main
+  ```
+  Si no imprime nada, no hay nada que actualizar. Si muestra commits, descárgalos en `main` e intégralos a tu rama antes de hacer `push`:
+  ```bash
+  git switch main
+  git pull origin main
+  git switch tipo/nombre-de-tu-tarea
+  git merge main
+  ```
+  Si aparece un conflicto en el editor, selecciona **Accept Both Changes** solo cuando los dos bloques sean de métodos distintos. Si ambos modificaron las mismas líneas (por ejemplo, variables globales o el `switch` del `main`), combínalas a mano para no duplicar código. Antes de hacer commit, comprueba que el proyecto compile.
 
 ## 4. Enviar cambios a revisión (Pull Request)
 1. Ve al repositorio en GitHub.
