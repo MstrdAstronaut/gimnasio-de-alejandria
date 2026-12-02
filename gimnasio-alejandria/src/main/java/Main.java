@@ -85,6 +85,11 @@ public class Main {
 
     static void consultarSocios() {
         // PENDIENTE: RF-05, recorrer los socios y usar mostrarSocio()
+        for (int i = 0; i < totalSocios; i++) {
+            System.out.println("=== LISTA DE SOCIOS ===");
+            mostrarSocio(i);
+            System.out.println();
+        }
     }
 
     static void buscarSocio() {
