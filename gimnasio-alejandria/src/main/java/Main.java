@@ -18,6 +18,7 @@ public class Main {
 
     // === Socios ===
     static String[] nombres = new String[MAX_SOCIOS];
+    static int[] numerosSocio = new int[MAX_SOCIOS];
     static int[] tipos = new int[MAX_SOCIOS];
     static int[] diasRestantes = new int[MAX_SOCIOS];
     static int totalSocios = 0;
@@ -25,6 +26,7 @@ public class Main {
     // === Clases grupales ===
 
     // === Estadísticas del día ===
+    static double totalCobrado = 0;
 
     public static void main(String[] args) {
         // PENDIENTE: si iniciarSesion() falla, avisar del bloqueo y terminar (RF-01)
@@ -74,12 +76,33 @@ public class Main {
         return -1;
     }
 
+    static String obtenerEstado(int dias) {
+        if (dias <= 0) {
+            return "Vencida";
+        } else if (dias <= DIAS_POR_VENCER) {
+            return "Por vencer";
+        }
+        return "Vigente";
+    }
+
     static void mostrarSocio(int posicion) {
-        // PENDIENTE: mostrar nombre, tipo, número (6 dígitos), días restantes y estado
+        System.out.println("Socio: " + numerosSocio[posicion]);
+        System.out.println("Nombre: " + nombres[posicion]);
+        System.out.println("Membresía: " + NOMBRES_MEMBRESIA[tipos[posicion] - 1]);
+        System.out.println("Días restantes: " + diasRestantes[posicion]);
+        System.out.println("Estado: " + obtenerEstado(diasRestantes[posicion]));
     }
 
     static void cobrar(int posicion, String concepto, double monto) {
-        // PENDIENTE: RF-10, mostrar el comprobante (sin método de pago ni cambio)
+        totalCobrado += monto;
+
+        System.out.println("===== COMPROBANTE =====");
+        System.out.println("Socio: " + numerosSocio[posicion]);
+        System.out.println("Nombre: " + nombres[posicion]);
+        System.out.println("Concepto: " + concepto);
+        System.out.println("Monto: $" + monto);
+        System.out.println("Pagado");
+        System.out.println("=======================");
     }
 
     static void mostrarEstadisticas() {
