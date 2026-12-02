@@ -72,8 +72,14 @@ public class Main {
     }
 
     static int pedirSocio() {
-        // PENDIENTE: pedir el número de socio con leerEntero() y devolver su posición, o -1 si no existe
-        return -1;
+        int numero = leerEntero("Número de socio: ", 100000, 999999); // por poner un límite
+        for (int i = 0; i < totalSocios; i++) {
+            if (numerosSocio[i] == numero) {
+                return i;
+            }
+        }
+        System.out.println("No existe un socio con ese número.");
+        return -1; // valor centinela, que indica que un valor no fue encontrado o no existe
     }
 
     static String obtenerEstado(int dias) {
