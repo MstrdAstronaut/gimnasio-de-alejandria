@@ -87,7 +87,15 @@ public class Main {
     }
 
     static int leerEntero(String mensaje, int min, int max) {
-        // PENDIENTE: repetir hasta que el valor esté entre min y max, explicando por qué no es válido
-        return 0;
+        System.out.print(mensaje);
+        int numeroEntero = input.nextInt();
+        input.nextLine(); // borra el salto de línea en el buffer
+        while (numeroEntero < min || numeroEntero > max) {
+            System.out.println("ERROR: Valor no válido. Debe ser un número entre " + min + " y " + max + ".");
+            System.out.print(mensaje);
+            numeroEntero = input.nextInt();
+            input.nextLine();
+        }
+        return numeroEntero;
     }
 }
