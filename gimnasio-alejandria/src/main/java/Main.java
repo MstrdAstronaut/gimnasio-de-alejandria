@@ -1,3 +1,4 @@
+import javax.crypto.spec.PSource;
 import java.util.Scanner;
 
 public class Main {
@@ -17,6 +18,10 @@ public class Main {
     static final String[] NOMBRES_CLASES = {"Yoga", "Spinning", "Funcional"};
     static final int[] CUPOS_CLASES = {4, 6, 5};
 
+    // === Datos de acceso staff ==}
+    static final String USUARIO = "staff_gym";
+    static final String CONTRASENA = "6767";
+
     // === Socios ===
     static String[] nombres = new String[MAX_SOCIOS];
     static int[] numerosSocio = new int[MAX_SOCIOS];
@@ -33,6 +38,7 @@ public class Main {
 
     public static void main(String[] args) {
         // PENDIENTE: si iniciarSesion() falla, avisar del bloqueo y terminar (RF-01)
+
 
         nombres[0] = "Juan Rulfo";
         tipos[0] = 3;
@@ -62,6 +68,27 @@ public class Main {
 
     static boolean iniciarSesion() {
         // PENDIENTE: RF-01, MAX_INTENTOS intentos (agregar USUARIO y CONTRASENA a las constantes)
+        int intento = 0;
+
+        System.out.println("===================================");
+        System.out.println(" GIMNASIO DE ALEJANDRIA ");
+        System.out.println("===================================");
+
+        while (intento < 3) {
+            System.out.println("\n Usuario: ");
+            String usuario = input.nextLine();
+            System.out.println("\n Contraseña: ");
+            String contrasena = input.nextLine();
+
+            if (usuario.equals(USUARIO) && contrasena.equals(CONTRASENA)) {
+                System.out.println("\nInicio de sesion exitoso");
+                return true;
+            } else {
+                intento++;
+                System.out.println("\nUsuario o contraseña incorrectos");
+                System.out.println("Intento restantes: " + (3 - intento));
+            }
+        }
         return false;
     }
 
