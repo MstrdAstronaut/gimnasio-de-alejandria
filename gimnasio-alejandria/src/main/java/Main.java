@@ -71,6 +71,7 @@ public class Main {
         int intento = 0;
 
         System.out.println("===================================");
+
         System.out.println(" GIMNASIO DE ALEJANDRIA ");
         System.out.println("===================================");
 
