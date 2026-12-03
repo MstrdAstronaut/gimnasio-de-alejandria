@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="0232bb7a-b5d1-4238-91f3-042eb8861dbe" name="Changes" comment="Se agrego Inicio de sesion" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "ZxxDestructorZxx"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/MstrdAstronaut/gimnasio-de-alejandria.git",
+    "accountId": "3562a1dd-2dbc-449f-8d69-61e5d43c0130"
+  }
+}]]></component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.718400608493139" />
+      <entry key="MS500" value="3.784827056404835" />
+      <entry key="S2" value="5.773361268367673" />
+      <entry key="S5" value="6.458699771168516" />
+      <entry key="S10" value="6.838509879043679" />
+      <entry key="S30" value="12.641649019353476" />
+      <entry key="S60" value="24.410177530332206" />
+      <entry key="M2" value="39.03911656251545" />
+      <entry key="M5" value="56.89074771120884" />
+      <entry key="M10" value="72.78510564494653" />
+      <entry key="M15" value="85.19502522372359" />
+      <entry key="M30" value="110.20749780441493" />
+      <entry key="H1" value="132.9994190074784" />
+      <entry key="H2" value="148.89093289646817" />
+      <entry key="H4" value="158.34638154534795" />
+      <entry key="D1" value="167.1342458548574" />
+      <entry key="W1" value="168.73115902632387" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="9.229928654059894E-79" />
+      <entry key="S2" value="3.0995567051365625E-20" />
+      <entry key="S5" value="1.572243595810596E-8" />
+      <entry key="S10" value="1.2538913811852243E-4" />
+      <entry key="S30" value="0.05005183208401615" />
+      <entry key="S60" value="0.22375005345295046" />
+      <entry key="M2" value="0.4783677922685447" />
+      <entry key="M5" value="1.007366660345253" />
+      <entry key="M10" value="3.132367910817801" />
+      <entry key="M15" value="6.184753461200033" />
+      <entry key="M30" value="13.870607646625322" />
+      <entry key="H1" value="21.522542749082287" />
+      <entry key="H2" value="26.99673045896103" />
+      <entry key="H4" value="30.282194931990105" />
+      <entry key="D1" value="33.34794128527578" />
+      <entry key="W1" value="33.906021319980034" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.6422067692449969" />
+      <entry key="MS500" value="3.7156495187909173" />
+      <entry key="S2" value="5.746984616890814" />
+      <entry key="S5" value="6.447122539860193" />
+      <entry key="S10" value="6.832484362709293" />
+      <entry key="S30" value="12.680591038289972" />
+      <entry key="S60" value="24.61462116531821" />
+      <entry key="M2" value="39.498280924837715" />
+      <entry key="M5" value="57.88505417268807" />
+      <entry key="M10" value="75.90434210608163" />
+      <entry key="M15" value="91.36479685564065" />
+      <entry key="M30" value="124.0626601750912" />
+      <entry key="H1" value="154.51023826448912" />
+      <entry key="H2" value="175.88036375164862" />
+      <entry key="H4" value="188.62449426898124" />
+      <entry key="D1" value="200.48143944123447" />
+      <entry key="W1" value="202.6370717801322" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 7,
+  "fromUser": false
+}]]></component>
+  <component name="ProjectId" id="3MvZbmWDockoFti33OCnUejhhUX" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "feat/inicio-sesion",
+    "ignore.virus.scanning.warn.message": "true",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "to.speed.mode.migration.done": "true"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="0232bb7a-b5d1-4238-91f3-042eb8861dbe" name="Changes" comment="" />
+      <created>1796233079203</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796233079203</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Se agrego Inicio de sesion" />
+    <option name="LAST_COMMIT_MESSAGE" value="Se agrego Inicio de sesion" />
+  </component>
+</project>
