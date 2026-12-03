@@ -25,6 +25,11 @@ public class Main {
     static int[] asistencias = new int[MAX_SOCIOS];
     static int totalSocios = 0;
 
+    // == Datos de acceso ==
+    static final String USUARIO = "staff_gym";
+    static final String CONTRASENA = "6767";
+
+
     // === Clases grupales ===
 
     // === Estadísticas del día ===
@@ -61,6 +66,35 @@ public class Main {
     }
 
     static boolean iniciarSesion() {
+
+        int intentos = 0;
+
+        System.out.println("==================================");
+        System.out.println("  GIMNASIO DE ALEJANDRIA");
+        System.out.println("==================================");
+
+        while (intentos < 3) {
+
+            System.out.print("\nUsuario: ");
+            String usuario = input.nextLine();
+
+            System.out.print("Contrasena: ");
+            String contrasena = input.nextLine();
+
+            if (usuario.equals(USUARIO) &&
+                    contrasena.equals(CONTRASENA)) {
+
+                System.out.println("\nInicio de sesion exitoso.");
+                return true;
+
+            } else {
+
+                intentos++;
+
+                System.out.println("\nUsuario o contrasena incorrectos.");
+                System.out.println("Intentos restantes: " + (3 - intentos));
+            }
+        }
         // PENDIENTE: RF-01, MAX_INTENTOS intentos (agregar USUARIO y CONTRASENA a las constantes)
         return false;
     }
