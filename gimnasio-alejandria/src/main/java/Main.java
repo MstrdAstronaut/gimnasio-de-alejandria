@@ -70,12 +70,27 @@ public class Main {
     }
 
     static void registrarSocio() {
-        int posicion = totalSocios;
+        if (totalSocios == MAX_SOCIOS) {
+            System.out.println("No hay espacio para más socios.");
+            return;
+        }
         System.out.print("Nombre: ");
-        nombres[posicion] = input.nextLine();
-        numerosSocio[posicion] = PRIMER_NUMERO_SOCIO + posicion;
+        String nombre = input.nextLine();
+        if (nombre.equals("")) {
+            System.out.println("El nombre no puede estar vacío.");
+            return;
+        }
+        for (int i = 0; i < totalSocios; i++) {
+            if (nombres[i].equalsIgnoreCase(nombre)) {
+                System.out.println("Ya existe un socio con ese nombre.");
+                return;
+            }
+        }
         int tipo = leerEntero("Tipo de membresía (+$200 de inscripción):\n1. Mensual ($450)\n" +
                 "2. Trimestral ($1,200)\n3. Anual ($4,200)\n\n", 1, 3);
+        int posicion = totalSocios;
+        nombres[posicion] = nombre;
+        numerosSocio[posicion] = PRIMER_NUMERO_SOCIO + posicion;
         tipos[posicion] = tipo;
         diasRestantes[posicion] = DURACIONES[tipo - 1];
         totalSocios++;
@@ -84,9 +99,8 @@ public class Main {
     }
 
     static void consultarSocios() {
-        // PENDIENTE: RF-05, recorrer los socios y usar mostrarSocio()
+        System.out.println("=== LISTA DE SOCIOS ===");
         for (int i = 0; i < totalSocios; i++) {
-            System.out.println("=== LISTA DE SOCIOS ===");
             mostrarSocio(i);
             System.out.println();
         }
