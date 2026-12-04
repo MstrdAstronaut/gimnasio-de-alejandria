@@ -16,6 +16,8 @@ public class Main {
     static final int DIAS_POR_VENCER = 5;
     static final String[] NOMBRES_CLASES = {"Yoga", "Spinning", "Funcional"};
     static final int[] CUPOS_CLASES = {4, 6, 5};
+    static final String USUARIO = "staff_gym";
+    static final String CONTRASENA = "6767";
 
     // === Socios ===
     static String[] nombres = new String[MAX_SOCIOS];
@@ -32,6 +34,10 @@ public class Main {
     static int registradosHoy = 0;
 
     public static void main(String[] args) {
+        if (!iniciarSesion()) {
+            System.out.println("Cuenta bloqueada. Saliendo del sistema.");
+            return;
+        }
         // PENDIENTE: si iniciarSesion() falla, avisar del bloqueo y terminar (RF-01)
 
         nombres[0] = "Juan Rulfo";
@@ -61,6 +67,36 @@ public class Main {
     }
 
     static boolean iniciarSesion() {
+
+        int intentos = 0;
+
+        System.out.println("==================================");
+        System.out.println("  GIMNASIO DE ALEJANDRÍA");
+        System.out.println("==================================");
+
+        while (intentos < MAX_INTENTOS) {
+
+            System.out.print("\nUsuario: ");
+            String usuario = input.nextLine();
+
+            System.out.print("Contraseña: ");
+            String contrasena = input.nextLine();
+
+            if (usuario.equals(USUARIO) &&
+                    contrasena.equals(CONTRASENA)) {
+
+                System.out.println("\nInicio de sesión exitoso.");
+                return true;
+
+            } else {
+
+                intentos++;
+
+                System.out.println("\nUsuario o contrasena incorrectos.");
+                System.out.println("Intentos restantes: " + (MAX_INTENTOS - intentos));
+            }
+        }
+
         // PENDIENTE: RF-01, MAX_INTENTOS intentos (agregar USUARIO y CONTRASENA a las constantes)
         return false;
     }
