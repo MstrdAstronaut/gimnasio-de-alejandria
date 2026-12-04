@@ -38,7 +38,6 @@ public class Main {
             System.out.println("Cuenta bloqueada. Saliendo del sistema.");
             return;
         }
-        // PENDIENTE: si iniciarSesion() falla, avisar del bloqueo y terminar (RF-01)
 
         nombres[0] = "Juan Rulfo";
         tipos[0] = 3;
@@ -61,9 +60,38 @@ public class Main {
             numerosSocio[i] = PRIMER_NUMERO_SOCIO + i; // su número de socio es PRIMER_NUMERO_SOCIO + su posición
         }
 
-        // PENDIENTE: repetir mostrarMenu(), leer la opción con leerEntero() y llamar al método con un switch (RF-02)
+        boolean confirmaSalida = false;
 
-        // PENDIENTE: al salir, pedir confirmación y llamar a mostrarEstadisticas() (RF-11)
+        while (!confirmaSalida) {
+            mostrarMenu();
+            switch (leerEntero("Elige una opción: ", 1, 7)) {
+                case 1:
+                    registrarSocio();
+                    break;
+                case 2:
+                    consultarSocios();
+                    break;
+                case 3:
+                    buscarSocio();
+                    break;
+                case 4:
+                    renovarMembresia();
+                    break;
+                case 5:
+                    registrarEntrada();
+                    break;
+                case 6:
+                    inscribirClase();
+                    break;
+                case 7:
+                    if (leerEntero("¿Seguro que desea salir?\n1. Sí\n2. No\n", 1, 2) == 1) {
+                        confirmaSalida = true;
+                    }
+                    break;
+            }
+        }
+
+        mostrarEstadisticas();
     }
 
     static boolean iniciarSesion() {
