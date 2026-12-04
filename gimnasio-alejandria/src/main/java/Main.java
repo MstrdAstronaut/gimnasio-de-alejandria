@@ -181,7 +181,11 @@ public class Main {
     }
 
     static void buscarSocio() {
-        // PENDIENTE: RF-06, usar pedirSocio() y mostrarSocio()
+        int posicion = pedirSocio();
+        if (posicion == -1) {
+            return;
+        }
+        mostrarSocio(posicion);
     }
 
     static void renovarMembresia() {
