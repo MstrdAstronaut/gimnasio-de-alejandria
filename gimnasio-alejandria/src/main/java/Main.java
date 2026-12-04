@@ -28,6 +28,8 @@ public class Main {
     static int totalSocios = 0;
 
     // === Clases grupales ===
+    static int[] ocupados = new int[3];                      // lugares usados por clase
+    static int[] claseDeSocio = new int[MAX_SOCIOS];         // 0 = sin clase, 1 a 3 = con clase (Yoga, Spinning, Funcional)
 
     // === Estadísticas del día ===
     static double totalCobrado = 0;
@@ -208,7 +210,27 @@ public class Main {
     }
 
     static void inscribirClase() {
-        // PENDIENTE: RF-09, validar membresía vigente, que no tenga ya una clase y que haya cupo
+        int posicion = pedirSocio();
+        if (posicion == -1) {
+            return;
+        }
+        if (obtenerEstado(diasRestantes[posicion]).equals("Vencida")) {
+            System.out.println("No se puede inscribir. La membresía ha vencido.");
+            return;
+        }
+        if (claseDeSocio[posicion] != 0) {
+            System.out.println("El socio ya está registrado en una clase.");
+            return;
+        }
+        System.out.println("===== CLASES =====");
+        int clase = leerEntero("Elige una clase:\n1. Yoga\n2. Spinning\n3. Funcional\n", 1, 3);
+        if (ocupados[clase - 1] == CUPOS_CLASES[clase - 1]) {
+            System.out.println("No hay cupo en esa clase.");
+            return;
+        }
+        ocupados[clase - 1]++;
+        claseDeSocio[posicion] = clase;
+        System.out.println("Clase registrada con éxito.");
     }
 
     static int pedirSocio() {
