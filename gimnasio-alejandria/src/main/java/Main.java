@@ -32,6 +32,7 @@ public class Main {
     // === Estadísticas del día ===
     static double totalCobrado = 0;
     static int registradosHoy = 0;
+    static int asistenciasHoy = 0;
 
     public static void main(String[] args) {
         if (!iniciarSesion()) {
@@ -193,7 +194,17 @@ public class Main {
     }
 
     static void registrarEntrada() {
-        // PENDIENTE: RF-08, rechazar si está vencida (0 días o menos) y contar la asistencia
+        int posicion = pedirSocio();
+        if (posicion == -1) {
+            return;
+        }
+        if (obtenerEstado(diasRestantes[posicion]).equals("Vencida")) {
+            System.out.println("No se permite la entrada. La membresía ha vencido.");
+            return;
+        }
+        System.out.println("Entrada registrada. Puede ingresar.");
+        asistencias[posicion]++;
+        asistenciasHoy++;
     }
 
     static void inscribirClase() {
