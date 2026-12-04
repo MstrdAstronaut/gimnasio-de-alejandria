@@ -102,7 +102,17 @@ public class Main {
     }
 
     static void mostrarMenu() {
-        // PENDIENTE: RF-02, imprimir las opciones
+        System.out.println("\n==================================");
+        System.out.println("       MENU PRINCIPAL");
+        System.out.println("==================================");
+        System.out.println("1. Registrar socio");
+        System.out.println("2. Consultar socios");
+        System.out.println("3. Buscar socio");
+        System.out.println("4. Renovar membresia");
+        System.out.println("5. Registrar entrada");
+        System.out.println("6. Inscribir a clase");
+        System.out.println("7. Salir");
+        System.out.println("==================================");
     }
 
     static void registrarSocio() {
