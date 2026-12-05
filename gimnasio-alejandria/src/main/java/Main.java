@@ -10,6 +10,7 @@ public class Main {
     static final int PRIMER_NUMERO_SOCIO = 100000;
     static final int MAX_INTENTOS = 3;
     static final double PRECIO_INSCRIPCION = 200;
+    static final double DESCUENTO_RENOVACION_ANUAL = 0.10;
     static final String[] NOMBRES_MEMBRESIA = {"Mensual", "Trimestral", "Anual"};
     static final double[] PRECIOS = {450, 1200, 4200};
     static final int[] DURACIONES = {30, 90, 365};
@@ -35,6 +36,7 @@ public class Main {
     static double totalCobrado = 0;
     static int registradosHoy = 0;
     static int asistenciasHoy = 0;
+    static int renovacionesHoy = 0;
 
     public static void main(String[] args) {
         if (!iniciarSesion()) {
@@ -192,6 +194,26 @@ public class Main {
     }
 
     static void renovarMembresia() {
+        int posicion = pedirSocio();
+
+        if (posicion == -1){
+            return;
+        }
+
+        int tipo = tipos [posicion];
+        diasRestantes[posicion] += DURACIONES[tipo -1];
+        double monto = PRECIOS[tipo -1];
+
+        if (tipo == 3){
+            monto -= monto * DESCUENTO_RENOVACION_ANUAL;
+        }
+
+        renovacionesHoy++;
+        cobrar(posicion, monto);
+
+        System.out.println("Membresía renovada con exito");
+        System.out.println("Tipo de membresia: " + NOMBRES_MEMBRESIA [tipo -1]);
+        System.out.println("Nuevos dias restantes: " + diasRestantes[posicion]);
         // PENDIENTE: RF-07, mismo tipo, sumar los días, cobrar solo la membresía
     }
 
