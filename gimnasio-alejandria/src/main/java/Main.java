@@ -192,6 +192,23 @@ public class Main {
     }
 
     static void renovarMembresia() {
+        int posicion = pedirSocio();
+
+        if (posicion == -1){
+            return;
+        }
+
+        int tipo = tipos [posicion]
+        if (diasRestantes [posicion] <= 0) {
+            diasRestantes [posicion] = 0;
+        }
+
+        diasRestantes[posicion] += DURACIONES[tipo -1];
+        cobrar(posicion, PRECIOS [tipo -1]);
+
+        System.out.println("Membresía renovada con exito");
+        System.out.println("Tipo de membresia: " + NOMBRES_MEMBRESIA [tipo -1]);
+        System.out.println("Nuevos dias restantes: " + diasRestantes[posicion]);
         // PENDIENTE: RF-07, mismo tipo, sumar los días, cobrar solo la membresía
     }
 
