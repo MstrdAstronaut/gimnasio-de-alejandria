@@ -225,7 +225,8 @@ public class Main {
         if (posicion == -1) {
             return;
         }
-        if (obtenerEstado(diasRestantes[posicion]).equals("Vencida")) {
+        String estado = obtenerEstado(diasRestantes[posicion]);
+        if (estado.equals("Vencida")) {
             System.out.println("No se permite la entrada. La membresía ha vencido.");
             return;
         }
@@ -239,7 +240,8 @@ public class Main {
         if (posicion == -1) {
             return;
         }
-        if (obtenerEstado(diasRestantes[posicion]).equals("Vencida")) {
+        String estado = obtenerEstado(diasRestantes[posicion]);
+        if (estado.equals("Vencida")) {
             System.out.println("No se puede inscribir. La membresía ha vencido.");
             return;
         }
