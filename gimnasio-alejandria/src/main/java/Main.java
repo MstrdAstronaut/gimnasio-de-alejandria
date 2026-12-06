@@ -216,13 +216,8 @@ public class Main {
         int tipo = tipos[posicion];
         // Los días nuevos se suman a los que le quedan
         diasRestantes[posicion] += DURACIONES[tipo - 1];
-        int monto = PRECIOS[tipo - 1];
-
-        // Solo la membresía anual lleva 10% de descuento
-        if (tipo == 3) {
-            // (int) pasa el decimal a entero. 4200 - 420 = 3780
-            monto = (int) (monto - (monto * DESCUENTO_RENOVACION_ANUAL));
-        }
+        // El monto lo calcula calcularMontoRenovacion, que ya incluye el descuento de la anual
+        int monto = calcularMontoRenovacion(tipo);
 
         renovacionesHoy++;
         // Solo se cobra la membresía, la inscripción no se vuelve a pagar
@@ -231,6 +226,18 @@ public class Main {
         System.out.println("Membresía renovada con éxito");
         System.out.println("Tipo de membresía: " + NOMBRES_MEMBRESIA[tipo - 1]);
         System.out.println("Nuevos días restantes: " + diasRestantes[posicion]);
+    }
+
+    // Devuelve cuanto cuesta renovar según el tipo (1 = Mensual, 2 = Trimestral, 3 = Anual)
+    static int calcularMontoRenovacion(int tipo) {
+        int monto = PRECIOS[tipo - 1];
+
+        // Solo la membresía anual lleva 10% de descuento
+        if (tipo == 3) {
+            // (int) pasa el decimal a entero. 4200 - 420 = 3780
+            monto = (int) (monto - (monto * DESCUENTO_RENOVACION_ANUAL));
+        }
+        return monto;
     }
 
     static void registrarEntrada() {
