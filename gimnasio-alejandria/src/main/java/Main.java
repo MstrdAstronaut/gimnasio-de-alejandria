@@ -9,7 +9,7 @@ public class Main {
     static final int MAX_SOCIOS = 100;
     static final int PRIMER_NUMERO_SOCIO = 100000;
     static final int MAX_INTENTOS = 3;
-    static final double PRECIO_INSCRIPCION = 200;
+    static final int PRECIO_INSCRIPCION = 200;
     static final double DESCUENTO_RENOVACION_ANUAL = 0.10;
     static final String[] NOMBRES_MEMBRESIA = {"Mensual", "Trimestral", "Anual"};
     static final int[] PRECIOS = {450, 1200, 4200};
@@ -33,7 +33,7 @@ public class Main {
     static int[] claseDeSocio = new int[MAX_SOCIOS];         // 0 = sin clase, 1 a 3 = con clase (Yoga, Spinning, Funcional)
 
     // === Estadísticas del día ===
-    static double totalCobrado = 0;
+    static int totalCobrado = 0;
     static int registradosHoy = 0;
     static int asistenciasHoy = 0;
     static int renovacionesHoy = 0;
@@ -205,7 +205,7 @@ public class Main {
 
         int tipo = tipos [posicion];
         diasRestantes[posicion] += DURACIONES[tipo -1];
-        double monto = PRECIOS[tipo -1];
+        int monto = PRECIOS[tipo -1];
 
         if (tipo == 3){
             monto -= monto * DESCUENTO_RENOVACION_ANUAL;
@@ -292,7 +292,7 @@ public class Main {
         System.out.println("Estado: " + obtenerEstado(diasRestantes[posicion]));
     }
 
-    static void cobrar(int posicion, double monto) {
+    static void cobrar(int posicion, int monto) {
         totalCobrado += monto;
 
         System.out.println("===== COMPROBANTE =====");
@@ -309,7 +309,7 @@ public class Main {
             System.out.println("Socios registrados: " + registradosHoy);
             System.out.println("Membresías renovadas: " + renovacionesHoy);
             System.out.println("Asistencias registradas: " + asistenciasHoy);
-            System.out.printf("Total cobrado: $%.2f%n", totalCobrado);
+            System.out.println("Total cobrado: $" +  totalCobrado);
             System.out.println("==================================");
     }
 
