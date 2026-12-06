@@ -44,6 +44,7 @@ public class Main {
             return;
         }
 
+        // === Valores precargados ===
         nombres[0] = "Juan Rulfo";
         tipos[0] = 3;
         asistencias[0] = 25;
@@ -66,7 +67,6 @@ public class Main {
         }
 
         boolean confirmaSalida = false;
-
         while (!confirmaSalida) {
             mostrarMenu();
             switch (leerEntero("Elige una opción: ", 1, 7)) {
@@ -100,7 +100,6 @@ public class Main {
     }
 
     static boolean iniciarSesion() {
-
         int intentos = 0;
 
         System.out.println("==================================");
@@ -108,29 +107,20 @@ public class Main {
         System.out.println("==================================");
 
         while (intentos < MAX_INTENTOS) {
-
             System.out.print("\nUsuario: ");
             String usuario = input.nextLine();
-
             System.out.print("Contraseña: ");
             String contrasena = input.nextLine();
 
-            if (usuario.equals(USUARIO) &&
-                    contrasena.equals(CONTRASENA)) {
-
+            if (usuario.equals(USUARIO) && contrasena.equals(CONTRASENA)) {
                 System.out.println("\nInicio de sesión exitoso.");
                 return true;
-
             } else {
-
                 intentos++;
-
                 System.out.println("\nUsuario o contrasena incorrectos.");
                 System.out.println("Intentos restantes: " + (MAX_INTENTOS - intentos));
             }
         }
-
-        // PENDIENTE: RF-01, MAX_INTENTOS intentos (agregar USUARIO y CONTRASENA a las constantes)
         return false;
     }
 
@@ -153,6 +143,7 @@ public class Main {
             System.out.println("No hay espacio para más socios.");
             return;
         }
+
         System.out.print("Nombre: ");
         String nombre = input.nextLine();
         if (nombre.equals("")) {
@@ -165,18 +156,22 @@ public class Main {
                 return;
             }
         }
+
         String mensaje = "Tipo de membresía (+$200 de inscripción):\n";
         for (int i = 0; i < NOMBRES_MEMBRESIA.length; i++) {
             mensaje += (i + 1) + ". " + NOMBRES_MEMBRESIA[i] + " ($" + PRECIOS[i] + ")" + "\n";
         }
+
         int tipo = leerEntero(mensaje, 1, 3);
         int posicion = totalSocios;
+
         nombres[posicion] = nombre;
         numerosSocio[posicion] = PRIMER_NUMERO_SOCIO + posicion;
         tipos[posicion] = tipo;
         diasRestantes[posicion] = DURACIONES[tipo - 1];
         totalSocios++;
         registradosHoy++;
+
         cobrar(posicion, PRECIO_INSCRIPCION + PRECIOS[tipo - 1]);
     }
 
@@ -198,7 +193,6 @@ public class Main {
 
     static void renovarMembresia() {
         int posicion = pedirSocio();
-
         if (posicion == -1){
             return;
         }
@@ -217,7 +211,6 @@ public class Main {
         System.out.println("Membresía renovada con exito");
         System.out.println("Tipo de membresia: " + NOMBRES_MEMBRESIA [tipo -1]);
         System.out.println("Nuevos dias restantes: " + diasRestantes[posicion]);
-        // PENDIENTE: RF-07, mismo tipo, sumar los días, cobrar solo la membresía
     }
 
     static void registrarEntrada() {
@@ -225,12 +218,15 @@ public class Main {
         if (posicion == -1) {
             return;
         }
+
         String estado = obtenerEstado(diasRestantes[posicion]);
         if (estado.equals("Vencida")) {
             System.out.println("No se permite la entrada. La membresía ha vencido.");
             return;
         }
+
         System.out.println("Entrada registrada. Puede ingresar.");
+
         asistencias[posicion]++;
         asistenciasHoy++;
     }
@@ -240,27 +236,33 @@ public class Main {
         if (posicion == -1) {
             return;
         }
+
         String estado = obtenerEstado(diasRestantes[posicion]);
         if (estado.equals("Vencida")) {
             System.out.println("No se puede inscribir. La membresía ha vencido.");
             return;
         }
+
         if (claseDeSocio[posicion] != 0) {
             System.out.println("El socio ya está registrado en una clase.");
             return;
         }
+
         System.out.println("===== CLASES =====");
         String mensaje = "Elige una clase:\n";
         for (int i = 0; i < NOMBRES_CLASES.length; i++) {
             mensaje += (i + 1) + ". " + NOMBRES_CLASES[i] + "\n";
         }
+
         int clase = leerEntero(mensaje, 1, 3);
         if (ocupados[clase - 1] == CUPOS_CLASES[clase - 1]) {
             System.out.println("No hay cupo en esa clase.");
             return;
         }
+
         ocupados[clase - 1]++;
         claseDeSocio[posicion] = clase;
+
         System.out.println("Clase registrada con éxito.");
     }
 
