@@ -305,15 +305,15 @@ public class Main {
     }
 
     static int leerEntero(String mensaje, int min, int max) {
-        System.out.print(mensaje);
-        int numeroEntero = input.nextInt();
-        input.nextLine(); // borra el salto de línea en el buffer
-        while (numeroEntero < min || numeroEntero > max) {
-            System.out.println("ERROR: Valor no válido. Debe ser un número entre " + min + " y " + max + ".");
+        int numeroEntero;
+        do {
             System.out.print(mensaje);
             numeroEntero = input.nextInt();
             input.nextLine();
-        }
+            if (numeroEntero < min || numeroEntero > max) {
+                System.out.println("ERROR: Valor no válido. Debe ser un número entre " + min + " y " + max + ".");
+            }
+        } while (numeroEntero < min || numeroEntero > max);
         return numeroEntero;
     }
 }
