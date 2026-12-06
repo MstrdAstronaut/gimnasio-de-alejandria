@@ -352,10 +352,14 @@ public class Main {
 
     // Pide un número y lo repite hasta que esté entre min y max
     static int leerEntero(String mensaje, int min, int max) {
-        int numeroEntero;
+        // Empieza fuera de rango para que, si escribe letras, el ciclo vuelva a pedir el dato
+        // Ejemplo: en el menú (que va de 1 al 7), numeroEntero empieza en 0, si escribe "a" se queda en 0 y pide de nuevo el dato
+        int numeroEntero = min - 1;
         do {
             System.out.print(mensaje);
-            numeroEntero = input.nextInt();
+            if (input.hasNextInt()) {
+                numeroEntero = input.nextInt();
+            }
             input.nextLine(); // borra el salto de línea que deja el número
             if (numeroEntero < min || numeroEntero > max) {
                 System.out.println("ERROR: Valor no válido. Debe ser un número entre " + min + " y " + max + ".");
