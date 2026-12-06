@@ -89,7 +89,7 @@ public class Main {
                     inscribirClase();
                     break;
                 case 7:
-                    if (leerEntero("¿Seguro que desea salir?\n1. Sí\n2. No\n", 1, 2) == 1) {
+                    if (leerEntero("¿Seguro que deseas salir?\n1. Si\n2. No\n", 1, 2) == 1) {
                         confirmaSalida = true;
                     }
                     break;
