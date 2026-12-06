@@ -165,8 +165,11 @@ public class Main {
                 return;
             }
         }
-        int tipo = leerEntero("Tipo de membresía (+$200 de inscripción):\n1. Mensual ($450)\n" +
-                "2. Trimestral ($1,200)\n3. Anual ($4,200)\n\n", 1, 3);
+        String mensaje = "Tipo de membresía (+$200 de inscripción):\n";
+        for (int i = 0; i < NOMBRES_MEMBRESIA.length; i++) {
+            mensaje += (i + 1) + ". " + NOMBRES_MEMBRESIA[i] + "\n";
+        }
+        int tipo = leerEntero(mensaje, 1, 3);
         int posicion = totalSocios;
         nombres[posicion] = nombre;
         numerosSocio[posicion] = PRIMER_NUMERO_SOCIO + posicion;
