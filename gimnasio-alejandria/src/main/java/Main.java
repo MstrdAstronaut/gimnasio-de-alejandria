@@ -47,7 +47,7 @@ public class Main {
         }
 
         // === Valores precargados ===
-        // Tres socios de ejemplo. Uno vigente, uno por vencer y no vencido
+        // Tres socios de ejemplo. Uno vigente, uno por vencer y uno vencido
         nombres[0] = "Juan Rulfo";
         tipos[0] = 3;
         asistencias[0] = 25;
@@ -73,6 +73,7 @@ public class Main {
         boolean confirmaSalida = false;
         while (!confirmaSalida) {
             mostrarMenu();
+            // leerEntero ya asegura que la opción va de 1 a 7, por eso este switch no lleva default
             switch (leerEntero("Elige una opción: ", 1, 7)) {
                 case 1:
                     registrarSocio();
@@ -124,7 +125,7 @@ public class Main {
                 return true;
             } else {
                 intentos++;
-                System.out.println("\nUsuario o contrasena incorrectos.");
+                System.out.println("\nUsuario o contraseña incorrectos.");
                 System.out.println("Intentos restantes: " + (MAX_INTENTOS - intentos));
             }
         }
@@ -133,12 +134,12 @@ public class Main {
 
     static void mostrarMenu() {
         System.out.println("\n==================================");
-        System.out.println("       MENU PRINCIPAL");
+        System.out.println("       MENÚ PRINCIPAL");
         System.out.println("==================================");
         System.out.println("1. Registrar socio");
         System.out.println("2. Consultar socios");
         System.out.println("3. Buscar socio");
-        System.out.println("4. Renovar membresia");
+        System.out.println("4. Renovar membresía");
         System.out.println("5. Registrar entrada");
         System.out.println("6. Inscribir a clase");
         System.out.println("7. Salir");
@@ -153,7 +154,8 @@ public class Main {
         }
 
         System.out.print("Nombre: ");
-        String nombre = input.nextLine();
+        // trim() quita los espacios de los lados. P.e. " Juan Rulfo " cuenta como "Juan Rulfo" y un nombre de puros espacios queda vacío
+        String nombre = input.nextLine().trim();
         if (nombre.equals("")) {
             System.out.println("El nombre no puede estar vacío.");
             return;
@@ -167,7 +169,7 @@ public class Main {
         }
 
         // Arma el menú de membresías con sus precios
-        String mensaje = "Tipo de membresía (+$200 de inscripción):\n";
+        String mensaje = "Tipo de membresía (+$" + PRECIO_INSCRIPCION + " de inscripción):\n";
         for (int i = 0; i < NOMBRES_MEMBRESIA.length; i++) {
             mensaje += (i + 1) + ". " + NOMBRES_MEMBRESIA[i] + " ($" + PRECIOS[i] + ")" + "\n";
         }
@@ -206,28 +208,36 @@ public class Main {
 
     static void renovarMembresia() {
         int posicion = pedirSocio();
-        if (posicion == -1){
+        if (posicion == -1) {
             return;
         }
 
         // La renovación es del mismo tipo de membresía que ya tiene
-        int tipo = tipos [posicion];
+        int tipo = tipos[posicion];
         // Los días nuevos se suman a los que le quedan
-        diasRestantes[posicion] += DURACIONES[tipo -1];
-        int monto = PRECIOS[tipo -1];
-
-        // Solo la membresía anual lleva 10% de descuento
-        if (tipo == 3){
-            monto -= monto * DESCUENTO_RENOVACION_ANUAL;
-        }
+        diasRestantes[posicion] += DURACIONES[tipo - 1];
+        // El monto lo calcula calcularMontoRenovacion, que ya incluye el descuento de la anual
+        int monto = calcularMontoRenovacion(tipo);
 
         renovacionesHoy++;
         // Solo se cobra la membresía, la inscripción no se vuelve a pagar
         cobrar(posicion, monto);
 
-        System.out.println("Membresía renovada con exito");
-        System.out.println("Tipo de membresia: " + NOMBRES_MEMBRESIA [tipo -1]);
-        System.out.println("Nuevos dias restantes: " + diasRestantes[posicion]);
+        System.out.println("Membresía renovada con éxito");
+        System.out.println("Tipo de membresía: " + NOMBRES_MEMBRESIA[tipo - 1]);
+        System.out.println("Nuevos días restantes: " + diasRestantes[posicion]);
+    }
+
+    // Devuelve cuanto cuesta renovar según el tipo (1 = Mensual, 2 = Trimestral, 3 = Anual)
+    static int calcularMontoRenovacion(int tipo) {
+        int monto = PRECIOS[tipo - 1];
+
+        // Solo la membresía anual lleva 10% de descuento
+        if (tipo == 3) {
+            // (int) pasa el decimal a entero. 4200 - 420 = 3780
+            monto = (int) (monto - (monto * DESCUENTO_RENOVACION_ANUAL));
+        }
+        return monto;
     }
 
     static void registrarEntrada() {
@@ -330,14 +340,14 @@ public class Main {
     }
 
     static void mostrarEstadisticas() {
-            System.out.println("\n==================================");
-            System.out.println("       ESTADÍSTICAS DEL DÍA");
-            System.out.println("==================================");
-            System.out.println("Socios registrados: " + registradosHoy);
-            System.out.println("Membresías renovadas: " + renovacionesHoy);
-            System.out.println("Asistencias registradas: " + asistenciasHoy);
-            System.out.println("Total cobrado: $" +  totalCobrado);
-            System.out.println("==================================");
+        System.out.println("\n==================================");
+        System.out.println("       ESTADÍSTICAS DEL DÍA");
+        System.out.println("==================================");
+        System.out.println("Socios registrados: " + registradosHoy);
+        System.out.println("Membresías renovadas: " + renovacionesHoy);
+        System.out.println("Asistencias registradas: " + asistenciasHoy);
+        System.out.println("Total cobrado: $" + totalCobrado);
+        System.out.println("==================================");
     }
 
     // Pide un número y lo repite hasta que esté entre min y max
