@@ -294,7 +294,14 @@ public class Main {
     }
 
     static void mostrarEstadisticas() {
-        // PENDIENTE: RF-11, mostrar registrados, renovaciones, asistencias y total cobrado
+            System.out.println("\n==================================");
+            System.out.println("       ESTADÍSTICAS DEL DÍA");
+            System.out.println("==================================");
+            System.out.println("Socios registrados: " + registradosHoy);
+            System.out.println("Membresías renovadas: " + renovacionesHoy);
+            System.out.println("Asistencias registradas: " + asistenciasHoy);
+            System.out.printf("Total cobrado: $%.2f%n", totalCobrado);
+            System.out.println("==================================");
     }
 
     static int leerEntero(String mensaje, int min, int max) {
