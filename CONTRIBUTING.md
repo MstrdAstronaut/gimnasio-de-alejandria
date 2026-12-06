@@ -24,10 +24,12 @@ cd gimnasio-de-alejandria
    git switch -c tipo/nombre-de-tu-tarea
    ```
    * **`feat/`** (*Feature* = Nueva característica): úsalo cuando agregues algo nuevo que antes no existía (ej. `feat/registro-usuarios`, `feat/menu-principal`).
-   * **`fix/`** (*Bug fix* = Corrección de error): úsalo cuando vayas a reparar algo que ya existía pero fallaba (ej. `fix/error-al-guardar`, `fix/boton-desalineado`).
-   * **`refactor/`** (*Refactorización*): úsalo cuando reorganices o limpies código sin agregar funciones ni corregir errores (ej. `refactor/limpiar-funciones`).
-   * **`docs/`** (*Documentation*): úsalo si solo modificas documentación o guías como este archivo (ej. `docs/actualizar-readme`).
+   * **`fix/`** (*Bug fix* = Corrección de error): úsalo cuando vayas a reparar algo que ya existía pero fallaba, o un texto mal escrito en pantalla (ej. `fix/error-al-guardar`, `fix/boton-desalineado`, `fix/acentos-del-menu`).
+   * **`refactor/`** (*Refactorización*): úsalo cuando reorganices la lógica o renombres elementos sin agregar funciones, corregir errores ni cambiar lo que el usuario ve en pantalla (ej. `refactor/simplificar-leer-entero`).
+   * **`style/`** (*Estilo*): úsalo cuando solo cambies el formato del código, sin alterar cómo funciona ni lo que se ve en pantalla: espacios, saltos de línea, sangría u orden de las líneas (ej. `style/ordenar-espacios`).
+   * **`docs/`** (*Documentation*): úsalo si solo modificas documentación o guías (ej. `docs/actualizar-readme`).
    * **`test/`** (*Pruebas*): úsalo cuando agregues o corrijas pruebas del sistema (ej. `test/pruebas-login`).
+   * **`chore/`** (*Mantenimiento*): úsalo para tareas de configuración o mantenimiento que no tocan el código del programa, como `.gitignore`, `pom.xml` o `CODEOWNERS` (ej. `chore/agregar-codeowners`).
 
 3. **Guarda tus cambios localmente** usando el prefijo adecuado en tu mensaje. Revisa primero qué archivos cambiaron y agrega solo los tuyos (evita `git add .`, porque también agrega archivos de `.idea` que cambian en cada computadora):
    ```bash
@@ -36,10 +38,12 @@ cd gimnasio-de-alejandria
    git commit -m "tipo: descripción clara de lo que hiciste"
    ```
    * **`feat`:** Nueva funcionalidad.
-   * **`fix`:** Corrección de un error.
-   * **`refactor`:** Cambio de código que no añade funciones ni corrige errores.
+   * **`fix`:** Corrección de un error, incluidos los de lo que se muestra en pantalla (una equivocación, un acento que faltaba o un mensaje incorrecto en un `println`).
+   * **`refactor`:** Reorganización del código que no añade funciones, no corrige errores y no cambia lo que el usuario ve en pantalla.
+   * **`style`:** Cambios de formato que no alteran el funcionamiento ni lo que se ve en pantalla (espacios, saltos de línea, sangría, orden de las líneas).
    * **`docs`:** Cambios únicamente en documentación.
    * **`test`:** Adición o corrección de pruebas.
+   * **`chore`:** Tareas de mantenimiento o configuración que no tocan el código del programa (`.gitignore`, `pom.xml`, `CODEOWNERS`).
 
    *Regla de redacción:* Escribe el mensaje en **imperativo presente de segunda persona (tú)**: *agrega*, *corrige*, *actualiza*, *elimina*. La regla práctica es que tu mensaje complete la frase: *"Si aplicas este commit, el cambio..."* (en inglés: *"If applied, this commit will..."*).
 
