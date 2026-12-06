@@ -12,7 +12,7 @@ public class Main {
     static final double PRECIO_INSCRIPCION = 200;
     static final double DESCUENTO_RENOVACION_ANUAL = 0.10;
     static final String[] NOMBRES_MEMBRESIA = {"Mensual", "Trimestral", "Anual"};
-    static final double[] PRECIOS = {450, 1200, 4200};
+    static final int[] PRECIOS = {450, 1200, 4200};
     static final int[] DURACIONES = {30, 90, 365};
     static final int DIAS_POR_VENCER = 5;
     static final String[] NOMBRES_CLASES = {"Yoga", "Spinning", "Funcional"};
@@ -167,7 +167,7 @@ public class Main {
         }
         String mensaje = "Tipo de membresía (+$200 de inscripción):\n";
         for (int i = 0; i < NOMBRES_MEMBRESIA.length; i++) {
-            mensaje += (i + 1) + ". " + NOMBRES_MEMBRESIA[i] + "\n";
+            mensaje += (i + 1) + ". " + NOMBRES_MEMBRESIA[i] + " ($" + PRECIOS[i] + ")" + "\n";
         }
         int tipo = leerEntero(mensaje, 1, 3);
         int posicion = totalSocios;
