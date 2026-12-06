@@ -248,7 +248,11 @@ public class Main {
             return;
         }
         System.out.println("===== CLASES =====");
-        int clase = leerEntero("Elige una clase:\n1. Yoga\n2. Spinning\n3. Funcional\n", 1, 3);
+        String mensaje = "Elige una clase:\n";
+        for (int i = 0; i < NOMBRES_CLASES.length; i++) {
+            mensaje += (i + 1) + ". " + NOMBRES_CLASES[i] + "\n";
+        }
+        int clase = leerEntero(mensaje, 1, 3);
         if (ocupados[clase - 1] == CUPOS_CLASES[clase - 1]) {
             System.out.println("No hay cupo en esa clase.");
             return;
